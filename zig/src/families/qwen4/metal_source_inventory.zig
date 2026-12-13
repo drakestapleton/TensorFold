@@ -111,6 +111,8 @@ pub fn generate(a: std.mem.Allocator) ![]const Entry {
     try add(a, &list, "mtp-gpu-chain", @import("metal_mtp_chain.zig").source);
     try add(a, &list, "qsa-splitk-adapt", @import("metal_qsa_splitk.zig").source);
     try addOptions(a, &list, .{ .name = "safetensors-moe", .text = @import("metal_safetensors_moe_kernels.zig").source, .precise = true });
+    try add(a, &list, "hc32-nax-i8", @import("metal_hc32_prefill.zig").nax_i8_source);
+    try add(a, &list, "int8-exl3-prefill", @import("metal_int8_prefill.zig").source);
     return list.toOwnedSlice(a);
 }
 
