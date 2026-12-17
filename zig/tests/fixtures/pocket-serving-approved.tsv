@@ -73,3 +73,5 @@ zig/src/platform/environment_valid_cases.zig	b53900b31ead42c55b63e841173a89a8017
 zig/src/core/lane_host.zig	a5b3bda5c3a9197190fb613f87fb7439dcde2e51d7e18d863d4da2057477a83a	0	#10810: wire opt-in --auto-serve-tuner (default off; inert when off) without touching raw gradient-serving.tsv pins
 zig/src/core/lane_host_run.zig	36c079991772129abc3f3cb63876bf2b2057729a66461a8193a7ff033f11ffd1	0	#10810: wire opt-in --auto-serve-tuner (default off; inert when off) without touching raw gradient-serving.tsv pins
 zig/kernels/cuda/glm_glue.cu	0d233bee137223b133c1a230ca15433bee754d66439045624329d8850d3b99c4	0	#10470: opt-in TF_GLM_OVN_MLA_FUSEMERGE kernels (default off, existing launches unchanged)
+zig/src/platform/environment_test.zig	f969c9da4a6789c1cd3b404fcc3b94bc1fd3507940c1962e5371b3ee578cb51f	0	#7773: TF_QWEN4_METAL_PROJECTION={scalar,wide,auto} strict env coverage (unset/blank keeps wide)
+zig/src/core/weight_only_wide_metal_impl.zig	dfc48b966325b6faf37b1b8d81b19b68962700029d40758f223d68ffff295f63	0	#7773: resolveBody preserves unset/blank wide default; explicit auto picks Ultra wide vs non-Ultra scalar (arithmetic unchanged)
