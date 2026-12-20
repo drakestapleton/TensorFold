@@ -134,6 +134,7 @@ pub fn NS(comptime S: flashnext_geom.Shape) type {
             n += cap * wt.wide * 2 * 2 + cap * streams * 4 + wt.vocab * 2 + z.head_rows * wt.vocab + wt.half * 4 + 4096;
             n += (cap + @This().extraMoeRows(z.tp)) * wt.dims * 4 + cap * state.pocket_stride * 4;
             n += cap * wt.out_k * 4 + cap * wt.dims * 6;
+            n += cap * z.tail * 2;
             return n;
         }
 

@@ -228,3 +228,9 @@ pub fn load(a: std.mem.Allocator, d: *const cuda.Driver, store: anytype, prefix:
     defer value.deinit(a);
     return upload(a, d, value);
 }
+
+/// Logs the block-FP8 boot summary once when any block-FP8 mixer/shared projection loaded.
+pub fn logBoot() void {
+    var line: [160]u8 = undefined;
+    if (bootLine(&line)) |text| std.log.info("flashnext: {s}", .{text});
+}
